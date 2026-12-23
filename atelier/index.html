@@ -269,6 +269,18 @@ input,select,textarea{background:rgba(255,255,255,.68)!important;backdrop-filter
  .hero .btn{width:100%}
  .cards,.piliers{grid-template-columns:1fr!important}
 }
+
+/* Correction bas de page mobile */
+.recap .btn,footer .btn{color:#2a2521!important;text-shadow:none}
+@media(max-width:900px){
+ .commande .wrap,.commande-grid,.order-grid{display:block!important}
+ .commande form,.commande .recap{width:100%!important;max-width:100%!important}
+ .commande .recap{margin-top:28px}
+ .commande .btn{width:100%;white-space:normal;text-align:center}
+ .fields,.form-grid{display:grid!important;grid-template-columns:1fr!important}
+ footer .wrap{display:block!important}
+ footer .btn{width:auto}
+}
 </style>
 </head>
 <body>
