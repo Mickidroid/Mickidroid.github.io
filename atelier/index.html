@@ -243,6 +243,21 @@ input,select,textarea{background:rgba(255,255,255,.68)!important;backdrop-filter
 .btn:hover,.btn.gold:hover,.btn.ghost:hover{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 45%,rgba(212,156,80,.24));border-color:rgba(255,255,255,.9)}
 .commande .btn,.hero .btn{color:#fff8ec}
 .bar .btn{color:#2a2521;font-size:19px}
+
+/* Alignement pro mobile */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{min-width:0;flex:1 1 auto}
+.brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn{flex:0 0 auto;white-space:nowrap;text-align:center;line-height:1.05}
+.hero .btn{width:min(100%,430px);justify-content:center;text-align:center}
+@media(max-width:560px){
+ .bar{gap:10px;padding-left:16px;padding-right:16px}
+ .brand b{font-size:19px}
+ .brand span{font-size:9px;letter-spacing:.14em}
+ .bar .btn{min-height:44px;padding:9px 15px;font-size:17px}
+ .hero .btn{width:100%;padding-left:18px;padding-right:18px}
+}
 </style>
 </head>
 <body>
@@ -257,7 +272,7 @@ input,select,textarea{background:rgba(255,255,255,.68)!important;backdrop-filter
       <a href="#prix">Prix</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn gold" href="https://comeup.com/fr/service/575932/creer-votre-tableau-personnalise-a-partir-de-votre-photo-pret-a-imprimer" target="_blank" rel="noopener">Commander sur ComeUp</a>
+    <a class="btn gold" href="https://comeup.com/fr/service/575932/creer-votre-tableau-personnalise-a-partir-de-votre-photo-pret-a-imprimer" target="_blank" rel="noopener">Commander</a>
   </div>
 </header>
 
