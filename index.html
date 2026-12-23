@@ -3,432 +3,1596 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tokiniaina Michaël | Monteur Vidéo & Créateur IA</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Tokiniaina Michaël — Monteur Vidéo Short-Form &amp; Créateur IA</title>
+  <meta name="description" content="Tokiniaina Michaël (Mickidroid Lab), monteur vidéo freelance spécialisé en formats courts (TikTok, Reels, YouTube Shorts), sound design et workflows IA." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080b10" />
+  <link rel="canonical" href="https://mickidroid.github.io/" />
+
+  <!-- Open Graph / Partage réseaux -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://mickidroid.github.io/" />
+  <meta property="og:title" content="Tokiniaina Michaël — Monteur Vidéo Short-Form &amp; Créateur IA" />
+  <meta property="og:description" content="Montages rythmés pour TikTok, Reels et YouTube Shorts, sous-titres dynamiques, sound design et renfort IA. Projets confidentiels pour divers clients." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tokiniaina Michaël — Monteur Vidéo Short-Form" />
+  <meta name="twitter:description" content="Montage vidéo court (TikTok, Reels, Shorts), sound design &amp; IA — Mickidroid Lab." />
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f2aa3c'/%3E%3Cstop offset='100%25' stop-color='%2338cbb8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23080b10'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Données structurées SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tokiniaina Michaël",
+    "alternateName": "Mickidroid Lab",
+    "jobTitle": "Monteur Vidéo Short-Form & Créateur IA",
+    "url": "https://mickidroid.github.io/",
+    "email": "mailto:tokiniainatovomichael@gmail.com"
+  }
+  </script>
+
   <style>
     :root {
-      --bg-dark: #09090b;
-      --bg-card: #121216;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --whatsapp: #22c55e;
-      --whatsapp-hover: #16a34a;
+      --bg: #080b10;
+      --surface-glass: rgba(20, 27, 37, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-soft: rgba(255, 255, 255, 0.09);
+      --glass-highlight: rgba(255, 255, 255, 0.24);
+      --text: #f4f7fb;
+      --muted: #a2aebf;
+      --amber: #f2aa3c;
+      --teal: #38cbb8;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1152px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
       scroll-behavior: smooth;
+      scroll-padding-top: 96px;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .font-tc {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
     .container {
-      max-width: 1120px;
+      width: 100%;
+      max-width: var(--container);
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* NAVIGATION */
-    header {
-      position: sticky;
+    /* Fond liquide animé */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #101826 0%, #080b10 68%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(82px);
+      opacity: 0.48;
+      will-change: transform;
+    }
+
+    .orb-amber {
+      width: 34rem;
+      height: 34rem;
+      top: -10rem;
+      right: -8rem;
+      background: radial-gradient(circle, rgba(242, 170, 60, 0.65) 0%, rgba(242, 170, 60, 0.08) 65%, transparent 100%);
+      animation: driftA 18s ease-in-out infinite;
+    }
+
+    .orb-teal {
+      width: 30rem;
+      height: 30rem;
+      top: 28%;
+      left: -10rem;
+      background: radial-gradient(circle, rgba(56, 203, 184, 0.52) 0%, rgba(56, 203, 184, 0.06) 65%, transparent 100%);
+      animation: driftB 22s ease-in-out infinite;
+    }
+
+    .orb-warm-low {
+      width: 32rem;
+      height: 32rem;
+      bottom: -8rem;
+      right: 12%;
+      background: radial-gradient(circle, rgba(242, 170, 60, 0.34) 0%, rgba(56, 203, 184, 0.14) 55%, transparent 100%);
+      animation: driftC 26s ease-in-out infinite;
+    }
+
+    @keyframes driftA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-48px, 60px, 0) scale(1.08); }
+    }
+
+    @keyframes driftB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(56px, -44px, 0) scale(1.12); }
+    }
+
+    @keyframes driftC {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-38px, -50px, 0) scale(1.06); }
+    }
+
+    /* Barre de progression de lecture */
+    #scrollProgress {
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 16px 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      box-shadow: 0 0 10px rgba(242, 170, 60, 0.55);
+      transition: width 0.08s linear;
     }
 
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
+    /* Surfaces Glace Liquide */
+    .glass-nav {
+      background: linear-gradient(180deg, rgba(28, 36, 48, 0.56) 0%, rgba(14, 19, 27, 0.48) 100%);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 14px 36px -16px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.025) 45%,
+        rgba(255, 255, 255, 0.055) 100%
+      );
+      background-color: var(--surface-glass);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 24px;
+      box-shadow:
+        0 20px 44px -24px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 1px 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.14),
+        rgba(242, 170, 60, 0.08) 38%,
+        transparent 72%
+      );
+    }
+
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 55%;
+      height: 220%;
+      pointer-events: none;
+      transform: rotate(22deg);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.06) 50%,
+        transparent 100%
+      );
+      transition: left 0.85s var(--ease-out);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 26px 52px -22px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(56, 203, 184, 0.12);
+    }
+
+    .glass-card:hover::before { opacity: 1; }
+    .glass-card:hover::after { left: 145%; }
+
+    .glass-card-featured {
+      background: linear-gradient(
+        145deg,
+        rgba(242, 170, 60, 0.17) 0%,
+        rgba(24, 31, 42, 0.56) 46%,
+        rgba(56, 203, 184, 0.08) 100%
+      );
+      border-color: rgba(242, 170, 60, 0.38);
+      box-shadow:
+        0 24px 52px -24px rgba(242, 170, 60, 0.28),
+        inset 0 1px 0 rgba(255, 232, 186, 0.42),
+        inset 0 -1px 0 rgba(242, 170, 60, 0.14);
+    }
+
+    .glass-chip {
+      display: inline-flex;
       align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
     }
 
-    .logo {
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.5px;
-      color: var(--text-main);
-      text-decoration: none;
+    .glass-chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.26);
     }
 
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    /* BOUTONS */
-    .btn {
+    /* Boutons Liquid Glass */
+    .btn-primary,
+    .btn-glass {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
-      border-radius: 10px;
+      border-radius: 16px;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: none;
+      padding: 14px 24px;
+      border: 1px solid transparent;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s ease, filter 0.22s ease;
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      color: #fff;
+      background: linear-gradient(180deg, #f8be59 0%, #e69828 100%);
+      color: #0d1015;
+      border-color: rgba(255, 240, 200, 0.55);
+      box-shadow:
+        0 10px 28px -10px rgba(242, 170, 60, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(140, 74, 0, 0.2);
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 50% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent);
+      pointer-events: none;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
       transform: translateY(-2px);
+      box-shadow:
+        0 16px 34px -10px rgba(242, 170, 60, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.68);
+      filter: brightness(1.03);
     }
 
-    .btn-whatsapp {
-      background-color: var(--whatsapp);
-      color: #fff;
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      color: var(--text);
+      font-weight: 500;
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 8px 22px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
 
-    .btn-whatsapp:hover {
-      background-color: var(--whatsapp-hover);
+    .btn-glass:hover {
       transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.78rem;
+      border-radius: 12px;
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.05);
+    .btn-block {
+      width: 100%;
+      padding: 12px 20px;
     }
 
-    /* HERO SECTION */
-    .hero {
-      padding: 80px 0 60px;
-      text-align: center;
+    .btn-arrow svg {
+      transition: transform 0.22s var(--ease-out);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #818cf8;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+    .btn-arrow:hover svg {
+      transform: translateX(3px);
     }
 
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      line-height: 1.15;
-      margin-bottom: 20px;
+    /* Navigation flottante */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 12px 0;
     }
 
-    .hero h1 span {
-      background: linear-gradient(90deg, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    header.glass-nav {
+      max-width: var(--container);
+      margin: 0 auto;
+      border-radius: 18px;
+      padding: 0 16px;
     }
 
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 32px;
-      color: var(--text-muted);
-      font-size: 1.1rem;
-    }
-
-    .hero-buttons {
+    .nav-inner {
+      height: 56px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-
-    .tools-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
     }
 
-    .tool-tag {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 6px 14px;
-      border-radius: 8px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--amber), var(--teal));
+      box-shadow: 0 0 12px rgba(242, 170, 60, 0.45);
+    }
+
+    .brand-sub {
+      color: var(--muted);
       font-weight: 500;
     }
 
-    /* SECTIONS GENERALES */
-    section {
-      padding: 70px 0;
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.88rem;
     }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* GALERIE VIDEO 9:16 */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .video-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 16px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(99, 102, 241, 0.4);
-    }
-
-    .video-wrapper {
+    .nav-link {
       position: relative;
-      padding-bottom: 177.77%; /* Format vertical 9:16 */
-      height: 0;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #18181b;
-      margin-bottom: 16px;
+      color: var(--muted);
+      transition: color 0.2s var(--ease-out);
     }
 
-    .video-wrapper iframe {
+    .nav-link:hover,
+    .nav-link[data-active="true"] {
+      color: var(--text);
+    }
+
+    .nav-link::after {
+      content: "";
       position: absolute;
-      top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
     }
 
-    .video-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #818cf8;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .nav-link:hover::after,
+    .nav-link[data-active="true"]::after {
+      transform: scaleX(1);
     }
 
-    .video-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-    }
-
-    .video-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* SERVICES & EXPERTISES */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 28px;
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .card ul {
-      list-style: none;
-    }
-
-    .card ul li {
-      font-size: 0.9rem;
-      color: var(--text-main);
-      padding: 6px 0;
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .card ul li::before {
-      content: "✓";
-      color: var(--accent);
+    #mobileMenu {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease-out);
+    }
+
+    #mobileMenu.open {
+      grid-template-rows: 1fr;
+    }
+
+    #mobileMenu > div {
+      overflow: hidden;
+    }
+
+    .mobile-links {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.92rem;
+    }
+
+    .mobile-links a {
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-links a:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Sections & typographie */
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow-amber { color: var(--amber); }
+    .eyebrow-teal { color: var(--teal); }
+
+    h1, h2 {
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       font-weight: 700;
     }
 
-    /* TARIFS */
-    .pricing-card {
-      position: relative;
+    h1 {
+      font-size: clamp(2.15rem, 5.4vw, 3.7rem);
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      line-height: 1.65;
+      max-width: 60ch;
+    }
+
+    .lead strong,
+    .prose strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 36rem;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .hero-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 28rem;
+      padding-top: 8px;
+    }
+
+    .stat-card {
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .stat-val {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .stat-unit {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Cadre showreel */
+    .reel-card {
+      padding: 16px;
+    }
+
+    .reel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+      margin-right: 6px;
+    }
+
+    .reel-screen {
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(10, 14, 20, 0.58) 55%, rgba(242, 170, 60, 0.09) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .pricing-card.featured {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, var(--bg-card) 100%);
+    .reel-corner {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: rgba(244, 247, 251, 0.55);
     }
 
-    .popular-badge {
+    .reel-center {
+      margin: auto 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f8be59 0%, #e59624 100%);
+      color: #0d1015;
+      border: 1px solid rgba(255, 244, 214, 0.65);
+      transition: transform 0.3s var(--ease-out);
+      animation: glassPulse 2.8s ease-in-out infinite;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes glassPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(242, 170, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(242, 170, 60, 0), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+    }
+
+    .reel-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .reel-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .timeline-box {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+    }
+
+    .clip { border-radius: 3px; height: 11px; }
+    .clip-sm { border-radius: 3px; height: 7px; }
+    .c-3 { grid-column: span 3; }
+    .c-2 { grid-column: span 2; }
+    .c-4 { grid-column: span 4; }
+    .c-5 { grid-column: span 5; }
+
+    .playhead {
       position: absolute;
-      top: -12px;
-      right: 20px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-radius: 99px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+      animation: playheadSlide 7s ease-in-out infinite;
+    }
+
+    .playhead::before {
+      content: "";
+      display: block;
+      width: 8px;
+      height: 8px;
+      margin-left: -3px;
+      margin-top: -3px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+
+    .reel-card:hover .playhead {
+      animation-duration: 3.2s;
+    }
+
+    @keyframes playheadSlide {
+      0% { left: 8%; }
+      50% { left: 88%; }
+      100% { left: 8%; }
+    }
+
+    /* Section Approche */
+    .about-card {
+      padding: 28px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prose {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .chip-tag {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+
+    /* Section Portfolio */
+    .portfolio-banner {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-color: rgba(56, 203, 184, 0.32);
+    }
+
+    .portfolio-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 36rem;
+    }
+
+    .pill-teal {
       padding: 4px 12px;
       border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      border-color: rgba(56, 203, 184, 0.32);
     }
 
-    .price {
-      font-size: 2.4rem;
-      font-weight: 800;
-      margin: 12px 0;
+    .portfolio-copy h3 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      letter-spacing: -0.025em;
     }
 
-    .price span {
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--text-muted);
+    .portfolio-copy p {
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    .pricing-card .btn {
-      width: 100%;
-      margin-top: 24px;
+    /* Grilles 3 colonnes */
+    .grid-3 {
+      display: grid;
+      gap: 20px;
     }
 
-    /* CTA FINAL */
-    .cta-box {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.1));
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      border-radius: 20px;
-      padding: 48px 24px;
-      text-align: center;
+    .service-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
     }
 
-    .cta-box h2 {
+    .service-num {
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Tarifs */
+    .price-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .price-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .price-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-pop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      color: var(--amber);
+      border-color: rgba(242, 170, 60, 0.4);
+    }
+
+    .price-card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .price-val {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .price-val-sm {
       font-size: 1.9rem;
-      margin-bottom: 12px;
     }
 
-    .cta-box p {
-      color: var(--text-muted);
-      max-width: 550px;
-      margin: 0 auto 28px;
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border-color);
-      padding: 32px 0;
-      text-align: center;
-      color: var(--text-muted);
+    .price-unit {
       font-size: 0.85rem;
+      color: var(--muted);
+      margin-left: 4px;
+      font-weight: 400;
     }
 
-    @media (max-width: 640px) {
-      .nav-links a:not(.btn) {
-        display: none;
+    .price-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* FAQ */
+    .faq-wrap {
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+
+    .faq-list {
+      padding: 6px 24px;
+    }
+
+    .faq-item {
+      padding: 20px 0;
+    }
+
+    .faq-item + .faq-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.28s var(--ease-out), color 0.2s ease;
+    }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease-out);
+    }
+
+    .faq-body > div {
+      overflow: hidden;
+    }
+
+    .faq-body p {
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--amber);
+    }
+
+    /* Contact final */
+    .cta-card {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cta-card h2 {
+      max-width: 22ch;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .feedback {
+      min-height: 18px;
+      font-size: 0.78rem;
+      color: var(--teal);
+    }
+
+    /* Footer */
+    footer {
+      padding: 16px 20px 36px;
+    }
+
+    .footer-bar {
+      max-width: var(--container);
+      margin: 0 auto;
+      border-radius: 18px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Reveal fluide au scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    /* Breakpoints responsive */
+    @media (min-width: 640px) {
+      .nav-wrap { padding: 14px 20px 0; }
+      header.glass-nav { padding: 0 22px; }
+      .about-card { padding: 40px; }
+      .portfolio-banner { padding: 40px; }
+      .cta-card { padding: 56px 40px; }
+      .faq-list { padding: 8px 32px; }
+      .footer-bar { flex-direction: row; }
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop { display: flex; }
+      #menuBtn, #mobileMenu { display: none; }
+      .section { padding: 88px 0; }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .about-card { grid-template-columns: 5fr 7fr; gap: 40px; padding: 48px; }
+      .portfolio-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero { padding: 64px 0 88px; }
+      .hero-grid { grid-template-columns: 7fr 5fr; gap: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
       }
-      .hero {
-        padding: 50px 0 40px;
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- EN-TÊTE -->
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="logo">MICKIDROID<span>.LAB</span></a>
-      <nav class="nav-links">
-        <a href="#videos">Réalisations</a>
-        <a href="#services">Services</a>
-        <a href="#tarifs">Tarifs</a>
-        <a href="https://wa.me" target="_blank" class="btn btn-whatsapp" style="padding: 8px 16px; font-size: 0.85rem;">WhatsApp</a>
-      </nav>
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="orb orb-amber"></div>
+    <div class="orb orb-teal"></div>
+    <div class="orb orb-warm-low"></div>
+  </div>
+
+  <!-- Navigation flottante -->
+  <div class="nav-wrap">
+    <header class="glass-nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Mickidroid<span class="brand-sub">.Lab</span></span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navigation principale">
+          <a href="#apropos" class="nav-link">À propos</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#tarifs" class="nav-link">Tarifs</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20j%27ai%20vu%20ton%20portfolio%20et%20j%27aimerais%20discuter%20d%27un%20montage%20vid%C3%A9o."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-primary btn-sm">WhatsApp</a>
+          <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"
+                  class="btn-glass btn-sm">Menu</button>
+        </div>
+      </div>
+
+      <div id="mobileMenu">
+        <div>
+          <nav class="mobile-links" aria-label="Navigation mobile">
+            <a href="#apropos">À propos</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#services">Services</a>
+            <a href="#tarifs">Tarifs</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="glass-chip hero-badge font-tc">
+            <span style="color:var(--amber);">00:00:01</span>
+            <span style="color:rgba(255,255,255,0.22);">|</span>
+            <span style="color:var(--teal);">Monteur Vidéo Short-Form</span>
+          </div>
+
+          <h1>Des montages rythmés qui gardent le viewer jusqu'à la fin.</h1>
+
+          <p class="lead">
+            Je suis <strong>Tokiniaina Michaël</strong>, monteur vidéo freelance spécialisé dans les formats courts (TikTok, Reels, YouTube Shorts). J'ai déjà travaillé avec <strong>divers clients</strong> sur des projets confidentiels — avec un montage propre, dynamique et livré rapidement.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn-primary btn-arrow">
+              Accéder au portfolio
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20je%20cherche%20un%20monteur%20vid%C3%A9o%20pour%20un%20projet."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-glass">
+              Me contacter sur WhatsApp
+            </a>
+          </div>
+
+          <div class="stats-grid">
+            <div class="glass-card stat-card">
+              <p class="stat-val">60<span class="stat-unit">fps</span></p>
+              <p class="stat-label">Montage fluide</p>
+            </div>
+            <div class="glass-card stat-card">
+              <p class="stat-val" style="color:var(--amber);">9:16</p>
+              <p class="stat-label">Formats verticaux</p>
+            </div>
+            <div class="glass-card stat-card">
+              <p class="stat-val" style="color:var(--teal);">IA</p>
+              <p class="stat-label">Workflow rapide</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="glass-card reel-card">
+            <div class="reel-top font-tc">
+              <span>TIMELINE · 1080×1920</span>
+              <span style="color:var(--teal);"><span class="live-dot" aria-hidden="true"></span>60 FPS</span>
+            </div>
+
+            <div class="reel-screen">
+              <div class="reel-corner font-tc">
+                <span>┌ HOOK · 00:03</span>
+                <span>CUT ┐</span>
+              </div>
+
+              <div class="reel-center">
+                <a href="#portfolio" class="play-btn" aria-label="Aller à la section portfolio">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </a>
+                <div>
+                  <p class="reel-title">Montage propre &amp; confidentiel</p>
+                  <p class="reel-sub">Rétention, sous-titres dynamiques &amp; sound design</p>
+                </div>
+              </div>
+
+              <div class="timeline-box">
+                <div class="timeline-track" aria-hidden="true">
+                  <div class="track-row">
+                    <div class="clip c-3" style="background:rgba(242,170,60,0.88);"></div>
+                    <div class="clip c-2" style="background:rgba(56,203,184,0.65);"></div>
+                    <div class="clip c-4" style="background:rgba(242,170,60,0.52);"></div>
+                    <div class="clip c-3" style="background:rgba(255,255,255,0.22);"></div>
+                  </div>
+                  <div class="track-row">
+                    <div class="clip-sm c-5" style="background:rgba(56,203,184,0.44);"></div>
+                    <div class="clip-sm c-3" style="background:rgba(255,255,255,0.16);"></div>
+                    <div class="clip-sm c-4" style="background:rgba(56,203,184,0.34);"></div>
+                  </div>
+                  <div class="playhead"></div>
+                </div>
+                <div class="reel-corner font-tc">
+                  <span>00:00:00</span>
+                  <span id="liveTimecode" style="color:var(--amber);">00:00:14</span>
+                  <span>00:00:45</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approche -->
+    <section id="apropos" class="section">
+      <div class="container reveal">
+        <div class="glass-card about-card">
+          <div class="about-left">
+            <p class="eyebrow eyebrow-teal">01 · Approche</p>
+            <h2>Un montage précis, conçu pour retenir.</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              J'accompagne les créateurs et indépendants dans la production de vidéos courtes avec une exigence claire : <strong>un rythme maîtrisé, un visuel soigné et un message immédiatement lisible</strong>.
+            </p>
+            <p>
+              Habitué à travailler pour <strong>divers clients</strong>, j'interviens en toute confidentialité : aucune marque ni projet privé n'est exposé publiquement sur ce site. Une sélection de réalisations reste disponible sur demande via WhatsApp.
+            </p>
+            <div class="chips-row font-tc">
+              <span class="glass-chip chip-tag">CapCut</span>
+              <span class="glass-chip chip-tag">After Effects</span>
+              <span class="glass-chip chip-tag">Sound Design</span>
+              <span class="glass-chip chip-tag">Sous-titres dynamiques</span>
+              <span class="glass-chip chip-tag">Voix-off &amp; outils IA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-amber">02 · Portfolio</p>
+          <h2>Découvrir mes montages</h2>
+          <p class="section-desc">
+            Sélection centralisée et partagée en privé, sans affichage public de noms de marques ou de projets confidentiels.
+          </p>
+        </div>
+
+        <div class="glass-card portfolio-banner reveal">
+          <div class="portfolio-copy">
+            <span class="glass-chip pill-teal font-tc">Accès Privé</span>
+            <h3>Sélection de réalisations vidéo</h3>
+            <p>
+              Écrivez-moi sur WhatsApp pour recevoir une sélection adaptée à votre format (TikTok, Reels, YouTube Shorts ou vidéo IA).
+            </p>
+          </div>
+          <div>
+            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20j%27aimerais%20recevoir%20ton%20lien%20de%20portfolio%20vid%C3%A9o."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-primary btn-arrow">
+              Demander le portfolio
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-teal">03 · Savoir-faire</p>
+          <h2>Ce que je peux réaliser pour vous</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card service-card reveal">
+            <span class="glass-chip service-num font-tc" style="color:var(--amber);">01</span>
+            <h3>Montage Short-Form</h3>
+            <p>
+              TikTok, Reels et YouTube Shorts pensés pour un rythme fluide, des transitions propres et un maintien optimal de l'attention.
+            </p>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <span class="glass-chip service-num font-tc" style="color:var(--teal);">02</span>
+            <h3>Habillage &amp; Sound Design</h3>
+            <p>
+              Sous-titres lisibles et dynamiques, effets sonores subtils, musique bien calée et étalonnage propre pour un rendu net.
+            </p>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <span class="glass-chip service-num font-tc" style="color:var(--amber);">03</span>
+            <h3>Renfort IA</h3>
+            <p>
+              Génération de visuels, plans d'illustration ou voix-off IA pour enrichir vos vidéos et gagner du temps sur la production.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-amber">04 · Tarifs</p>
+          <h2>Des prix simples et accessibles</h2>
+          <p class="section-desc">
+            Des formules claires, adaptées à vos besoins ponctuels ou réguliers.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card price-card reveal">
+            <div class="price-top">
+              <p class="eyebrow" style="color:var(--muted);">Essai / Unitaire</p>
+              <h3>1 Vidéo Short-Form</h3>
+              <p class="price-val">15€<span class="price-unit">/ vidéo</span></p>
+              <p>
+                Idéal pour tester mon style : cuts propres, sous-titres dynamiques et sound design de base.
+              </p>
+            </div>
+            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20je%20souhaite%20tester%20un%20montage%20vid%C3%A9o%20unitaire%20(%C3%A0%2015%E2%82%AC)."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-glass btn-block">
+              Tester une vidéo
+            </a>
+          </div>
+
+          <div class="glass-card glass-card-featured price-card reveal">
+            <div class="price-top">
+              <div class="price-head-row">
+                <p class="eyebrow eyebrow-amber">Pack régulier</p>
+                <span class="glass-chip badge-pop font-tc">Populaire</span>
+              </div>
+              <h3>Pack 5 Vidéos</h3>
+              <p class="price-val">65€<span class="price-unit">/ pack</span></p>
+              <p>
+                Soit 13€ par vidéo : montage rythmé, sous-titres, effets sonores et retouches rapides incluses.
+              </p>
+            </div>
+            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20Pack%205%20Vid%C3%A9os%20(65%E2%82%AC)."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-primary btn-block">
+              Choisir ce pack
+            </a>
+          </div>
+
+          <div class="glass-card price-card reveal">
+            <div class="price-top">
+              <p class="eyebrow eyebrow-teal">Collaboration</p>
+              <h3>Forfait sur mesure</h3>
+              <p class="price-val price-val-sm">Sur devis</p>
+              <p>
+                Volume mensuel (10, 20+ vidéos) ou projet mêlant montage + création IA : on adapte le prix à votre budget.
+              </p>
+            </div>
+            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20j%27aimerais%20un%20devis%20adapt%C3%A9%20%C3%A0%20mon%20besoin%20vid%C3%A9o."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-glass btn-block">
+              Demander un devis
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap reveal">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-teal">05 · FAQ</p>
+          <h2>Questions rapides</h2>
+        </div>
+
+        <div class="glass-card faq-list">
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Comment envoyer les rushs ?</span>
+              <span class="faq-icon font-tc" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div>
+                <p>Via Google Drive ou WeTransfer — vous m'envoyez le lien sur WhatsApp avec une courte note sur le style voulu.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Pourquoi ne pas afficher les marques en public ?</span>
+              <span class="faq-icon font-tc" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div>
+                <p>Par discrétion et respect des projets menés pour divers clients. Une sélection de montages est consultable sur demande via WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Les retouches sont-elles incluses ?</span>
+              <span class="faq-icon font-tc" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div>
+                <p>Oui, des ajustements simples (texte, rythme, coupe) sont inclus pour que la vidéo corresponde exactement à ce que vous attendez.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact final -->
+    <section class="section">
+      <div class="container reveal">
+        <div class="glass-card glass-card-featured cta-card">
+          <p class="eyebrow eyebrow-amber">Disponible pour un nouveau projet</p>
+          <h2>On discute de votre prochaine vidéo ?</h2>
+          <div class="cta-buttons">
+            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20j%27ai%20un%20projet%20de%20montage%20vid%C3%A9o."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-primary">
+              Discuter sur WhatsApp
+            </a>
+            <button id="copyEmailBtn" type="button" class="btn-glass">Copier mon email</button>
+          </div>
+          <p id="copyFeedback" class="feedback font-tc" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="glass-nav footer-bar">
+      <p>Tokiniaina Michaël · Mickidroid Lab © 2026</p>
+      <div class="footer-links">
+        <a href="https://wa.me/261376520724" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:tokiniainatovomichael@gmail.com">Email</a>
+      </div>
     </div>
-  </header>
+  </footer>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="container">
-      <div class="badge">Monteur Vidéo Short-Form & Créateur IA • Dispo Immédiate</div>
-      <h1>Des vidéos courtes qui captent l'attention et <span>boostent vos ventes</span></h1>
-      <p>
-        Je suis <strong>Tokiniaina Michaël</strong>, monteur vidéo freelance spécialisé dans les formats verticaux (TikTok, Reels, Shorts) et la génération vidéo par IA. J'accompagne les marques e-commerce et créateurs de contenu avec des montages dynamiques et rapides.
-      </p>
-      <div class="hero-buttons">
-        <a href="#videos" class="btn btn-primary">Voir mes réalisations vidéo</a>
-        <a href="https://wa.me?text=Bonjour%20Micha%C3%ABl%2C%20j%27ai%20vu%20ton%20portfolio%20et%20j%27aimerais%20discuter%20d%27un%20projet%20vid%C3%A9o." target="_blank" class="btn btn-whatsapp">Discuter sur WhatsApp</a>
-        <!-- Remplace le # par le lien vers ton Google Drive si tu veux garder un accès secondaire -->
+  <script>
+    // Barre de progression de lecture
+    const progressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
+    }, { passive: true });
+
+    // Menu mobile fluide
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Reflet caustique au pointeur sur les cartes
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Reveal fluide au scroll
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => revealObserver.observe(el));
+
+      // Lien actif dans la navigation
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+              link.dataset.active = link.getAttribute('href') === `#${id}` ? 'true' : 'false';
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+      sections.forEach(s => sectionObserver.observe(s));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Timecode animé
+    const tc = document.getElementById('liveTimecode');
+    if (tc) {
+      let sec = 14;
+      setInterval(() => {
+        sec = sec >= 45 ? 0 : sec + 1;
+        tc.textContent = `00:00:${String(sec).padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    // Accordéon FAQ fluide
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.dataset.open === 'true';
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.dataset.open = 'false';
+          const t = i.querySelector('.faq-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        const nextOpen = !wasOpen;
+        item.dataset.open = String(nextOpen);
+        btn.setAttribute('aria-expanded', String(nextOpen));
+      });
+    });
+
+    // Copie email
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    if (copyBtn && copyFeedback) {
+      copyBtn.addEventListener('click', async () => {
+        const email = 'tokiniainatovomichael@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyFeedback.textContent = 'Email copié : ' + email;
+        } catch {
+          copyFeedback.textContent = email;
+        }
+        setTimeout(() => { copyFeedback.textContent = ''; }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
