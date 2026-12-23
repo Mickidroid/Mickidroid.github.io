@@ -840,6 +840,15 @@
       font-size: 0.92rem;
     }
 
+
+    .portfolio-grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+    .portfolio-video { overflow:hidden; padding:14px; }
+    .portfolio-video-frame { aspect-ratio:9/16; border-radius:16px; overflow:hidden; background:#000; }
+    .portfolio-video iframe { width:100%; height:100%; border:0; display:block; }
+    .portfolio-video h3 { margin:16px 4px 6px; font-size:1rem; }
+    .portfolio-video p { margin:0 4px 6px; color:var(--muted); font-size:.88rem; }
+    .portfolio-note { margin-top:22px; color:var(--muted); font-size:.92rem; }
+
     /* Grilles 3 colonnes */
     .grid-3 {
       display: grid;
@@ -1286,26 +1295,50 @@
           <p class="eyebrow eyebrow-amber">02 · Portfolio</p>
           <h2>Découvrir mes montages</h2>
           <p class="section-desc">
-            Sélection centralisée et partagée en privé, sans affichage public de noms de marques ou de projets confidentiels.
+            Exemples de styles que je peux réaliser : fiche produit, face caméra, sous-titres dynamiques et motion design.
           </p>
         </div>
 
-        <div class="glass-card portfolio-banner reveal">
-          <div class="portfolio-copy">
-            <span class="glass-chip pill-teal font-tc">Accès Privé</span>
-            <h3>Sélection de réalisations vidéo</h3>
-            <p>
-              Écrivez-moi sur WhatsApp pour recevoir une sélection adaptée à votre format (TikTok, Reels, YouTube Shorts ou vidéo IA).
-            </p>
-          </div>
-          <div>
-            <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20j%27aimerais%20recevoir%20ton%20lien%20de%20portfolio%20vid%C3%A9o."
-               target="_blank" rel="noopener noreferrer"
-               class="btn-primary btn-arrow">
-              Demander le portfolio
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </a>
-          </div>
+        <div class="portfolio-grid">
+          <article class="glass-card portfolio-video reveal">
+            <div class="portfolio-video-frame">
+              <iframe src="https://drive.google.com/file/d/1cew_Pweltw-0b3c88bUe7h53nuXAd-8E/preview" title="Face caméra & sous-titres dynamiques" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <h3>Face caméra & sous-titres dynamiques</h3>
+            <p>Changements d’angle, punch-in zooms et sous-titres mot par mot.</p>
+          </article>
+          <article class="glass-card portfolio-video reveal">
+            <div class="portfolio-video-frame">
+              <iframe src="https://drive.google.com/file/d/1rr4DYEtltyAClIvPwd8b6suB8snXONWb/preview" title="Fiche produit tech" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <h3>Fiche produit tech</h3>
+            <p>Écouteurs sans fil, cuts rapides et transitions motion design.</p>
+          </article>
+          <article class="glass-card portfolio-video reveal">
+            <div class="portfolio-video-frame">
+              <iframe src="https://drive.google.com/file/d/1UagJ5LemQMTee-Tv_MGusyeYzjWZyGaf/preview" title="Produit premium" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <h3>Produit premium</h3>
+            <p>Parfum noir et doré, macro, spray au ralenti et rythme maîtrisé.</p>
+          </article>
+          <article class="glass-card portfolio-video reveal">
+            <div class="portfolio-video-frame">
+              <iframe src="https://drive.google.com/file/d/1kCrYs9QoTQDeW_t7oZ2GppfqkDkm9D-q/preview" title="Produit fun & coloré" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <h3>Produit fun & coloré</h3>
+            <p>Sneakers urbaines, rebonds, zooms et fonds qui changent à chaque cut.</p>
+          </article>
+          <article class="glass-card portfolio-video reveal">
+            <div class="portfolio-video-frame">
+              <iframe src="https://drive.google.com/file/d/1zN578Y0ipbNigeahvI-aekclcZSWvHtr/preview" title="Food & motion design" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <h3>Food & motion design</h3>
+            <p>Burger artisanal, ingrédients au ralenti et fromage fondu.</p>
+          </article>
+        </div>
+        <p class="portfolio-note">Vidéos de démonstration sans marque. Les projets clients réels restent confidentiels et ne sont pas exposés publiquement.</p>
+        <div style="margin-top:22px;">
+          <a href="https://wa.me/261376520724?text=Bonjour%20Micha%C3%ABl%2C%20je%20veux%20ce%20style%20pour%20ma%20vid%C3%A9o." target="_blank" rel="noopener noreferrer" class="btn-primary btn-arrow">Discuter de ma vidéo</a>
         </div>
       </div>
     </section>
