@@ -258,6 +258,17 @@ input,select,textarea{background:rgba(255,255,255,.68)!important;backdrop-filter
  .bar .btn{min-height:44px;padding:9px 15px;font-size:17px}
  .hero .btn{width:100%;padding-left:18px;padding-right:18px}
 }
+
+/* Correction responsive et lisibilité boutons */
+.hero .btn{color:#2a2521;text-shadow:none}
+.hero .btn.gold{color:#2a2521}
+.commande .btn{color:#fff8ec}
+@media(max-width:900px){
+ .bar nav{display:none!important}
+ .hero{grid-template-columns:1fr!important}
+ .hero .btn{width:100%}
+ .cards,.piliers{grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body>
